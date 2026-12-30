@@ -93,6 +93,8 @@ details summary{min-height:44px;display:flex;align-items:center;justify-content:
 .leker button{text-align:left;display:grid;align-content:start;gap:3px;padding:12px;min-height:96px;line-height:1.2}.leker b{font-weight:900;font-size:18px;overflow-wrap:break-word;hyphens:auto}.leker span{font-size:14px;font-weight:500;color:var(--ink);opacity:.85}
 .leker button.av{opacity:.55}
 @media(prefers-reduced-motion:reduce){.rist{animation:none}}
+.hjem{text-align:left}.hjem .w{min-height:32px}.hjem .bus{margin-bottom:14px}.hjem .acts button{font-size:18px;padding:8px 10px;line-height:1.15}
+.neste{display:grid;gap:2px;justify-items:center}.neste p{font-size:30px}.neste .text{color:#a3161d}
 .w small{white-space:nowrap;overflow:hidden}
 @media(max-width:360px){.w,.low .w{padding-left:1px;padding-right:1px}.w span{font-size:13px;text-overflow:clip}.w small{font-size:12px}}
 </style>
@@ -685,7 +687,7 @@ const heltall = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
 const rens = (v, n) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '';
 
 const player = (id, name) => ({id, name, in: true, drunk: 0, given: 0});
-const newRoom = (id, name) => ({seq: 1, by: id, n: 0, ev: 0, phase: 'lobby', game: '', g: null, decks: {}, msg: '', players: [player(id, name)], events: []});
+const newRoom = (id, name) => ({seq: 1, by: id, n: 0, ev: 0, phase: 'lobby', valgt: '', game: '', g: null, decks: {}, msg: '', players: [player(id, name)], events: []});
 const find = (s, id) => s.players.find(p => p.id === id);
 const aktive = s => s.players.filter(p => p.in);
 const medIds = s => aktive(s).map(p => p.id);
@@ -712,11 +714,12 @@ function trekk(s, key, len) {
 }
 const tekst = (s, key) => TEKST[key][trekk(s, key, TEKST[key].length)];
 
-function tilMeny(s, msg = '') { s.phase = 'lobby'; s.game = ''; s.g = null; s.msg = msg; s.players.forEach(p => { p.in = true; }); }
+const erLek = v => typeof v === 'string' && Object.prototype.hasOwnProperty.call(LEK, v);
+function tilMeny(s, msg = '') { s.phase = 'lobby'; s.valgt = ''; s.game = ''; s.g = null; s.msg = msg; s.players.forEach(p => { p.in = true; }); }
 function startLek(s, id) {
   s.nr = (s.nr || 0) + 1;
   s.players.forEach(p => { p.in = true; p.drunk = p.given = 0; });
-  Object.assign(s, {phase: 'lek', game: id, msg: '', events: [], g: {turn: ''}});
+  Object.assign(s, {phase: 'lek', valgt: '', game: id, msg: '', events: [], g: {turn: ''}});
   LEK[id].start(s, s.g);
 }
 // Tar et trekk og endrer s. Returnerer false hvis trekket er ugyldig eller for gammelt.
@@ -752,6 +755,9 @@ function apply(s, a, leader) {
   if (a.t === 'velg') {
     if (!lead || typeof a.v !== 'string' || !Object.prototype.hasOwnProperty.call(LEK, a.v) || s.players.length < LEK[a.v].min) return false;
     startLek(s, a.v);
+  } else if (a.t === 'foresla') {                                  // leder viser hvilken lek som kommer
+    if (!lead || L || !erLek(a.v) || s.valgt === a.v) return false;
+    s.valgt = a.v;
   } else if (a.t === 'stopp') {
     if (!lead || !L) return false;
     tilMeny(s);
@@ -1587,7 +1593,7 @@ function disconnect() {
 function enter(room, name, create) {
   if (typeof mqtt === 'undefined') { notice = 'Fikk ikke lastet spillet. Sjekk nettet og last siden på nytt.'; return home(); }
   store.set('name', name); notice = ''; seen = 0; wasIn = false; sist = {};
-  if (create) S = newRoom(me, name);
+  if (create) { S = newRoom(me, name); S.valgt = valgtLek; }
   connect(room); draw();
   const t0 = Date.now(); let klar = 0;
   joinTimer = setInterval(() => {
@@ -1597,7 +1603,7 @@ function enter(room, name, create) {
     const borte = ready && !S && now - klar > 6000, tregt = now - t0 > (S && !create ? 45000 : 25000);   // tregt nett får god tid, feil kode får raskt svar
     if (full || borte || tregt) {
       const msg = full || (borte ? 'Fant ikke rommet ' + room + '. Sjekk koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.');
-      disconnect(); notice = msg; return home();
+      disconnect(); if (create) history.replaceState(null, '', location.pathname + location.search); notice = msg; return home();
     }
     if (S && ready) send('act', {t: 'join', pid: me, name, id: rid(10)});
   }, 1000);
@@ -1621,7 +1627,7 @@ function changed() {
   if (S && find(S, me)) wasIn = true;
   else if (S && wasIn) {                                           // fjernet av lederen
     for (const d of ['#menu', '#drink']) if ($(d).open) $(d).close();
-    disconnect(); notice = 'Du er ikke lenger med i rommet.'; return home();
+    disconnect(); visning = 'forside'; notice = 'Du er ikke lenger med i rommet.'; return home();
   }
   draw(); showDrinks();
 }
@@ -1648,12 +1654,14 @@ function buss() {
 }
 const lenke = () => location.href.split(/[?#]/)[0] + '#' + code;
 function lobby() {
-  const n = S.players.length;
+  const n = S.players.length, V = erLek(S.valgt) ? LEK[S.valgt] : null;
   return (S.msg ? `<div id="msg" class="info" role="status">${esc(S.msg)}</div>` : '') +
     `<div class="rom"><div><p class="dim">Romkode</p><p class="code">${esc(code)}</p></div><div class="stack"><button class="${n < 2 ? 'go' : ''}" data-do="share">Del lenken</button><button class="text" data-do="qr">Vis QR-kode</button></div></div>` +
-    `<div><h2>Velg en lek</h2>${dim(isLead() ? (n < 2 ? 'Få med minst én til, så kan dere starte.' : 'Trykk på en lek for å se reglene og starte.') : `${navn(leader())} starter leken. Trykk for å se reglene.`)}</div>` +
-    (isLead() && n > 1 ? '<button class="go" data-do="tilfeldig">Overrask oss</button>' : '') +
-    GRUPPER.map(gr => `<section class="gr"><h2>${gr}</h2><div class="leker">${Object.keys(LEK).filter(k => LEK[k].gr === gr).map(k => `<button class="${n < LEK[k].min ? 'av' : ''}" data-do="om" data-v="${k}"><b>${LEK[k].navn}</b><span>${LEK[k].kort}</span></button>`).join('')}</div></section>`).join('') + maker();
+    (V ? `<div class="q neste"><small>Neste lek</small><p>${V.navn}</p><span>${V.utstyr ? `Dere trenger ${V.utstyr[0].toLowerCase() + V.utstyr.slice(1)}.` : V.kort}</span><button class="text" data-do="om" data-v="${S.valgt}">Se reglene</button></div>` +
+      (isLead() ? `<button class="${n < V.min ? '' : 'go'}" data-do="velg" data-v="${S.valgt}" ${n < V.min ? 'disabled' : ''}>${n < V.min ? `Venter på flere. Dere må være minst ${V.min}` : 'Start ' + V.navn}</button>` : dim(`${navn(leader())} starter når alle er inne.`)) : '') +
+    `<div><h2>${!isLead() ? 'Alle lekene' : V ? 'Eller velg en annen' : 'Velg en lek'}</h2>${dim(!isLead() ? `${navn(leader())} velger. Trykk på en lek for å se reglene.` : V ? '' : n < 2 ? 'Få med minst én til, så kan dere starte.' : 'Trykk på en lek for å se reglene og starte.')}</div>` +
+    (isLead() && !V && n > 1 ? '<button class="go" data-do="tilfeldig">Overrask oss</button>' : '') +
+    lekeliste(n) + maker();
 }
 function lekskjerm() {
   const L = LEK[S.game], c = ctx(), g = S.g, borte = g.turn && g.f !== 'slutt' && !online(g.turn);
@@ -1700,22 +1708,41 @@ setInterval(() => {
   klokker();
 }, 100);
 
+// Forsiden: velg lek først, så navn, så rom. «bli» er siden for dem som har fått en kode eller lenke.
+let visning = 'forside', valgtLek = '';
+const koden = () => location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
+const lekeliste = (n = MAX) => GRUPPER.map(gr => `<section class="gr"><h2>${gr}</h2><div class="leker">${Object.keys(LEK).filter(k => LEK[k].gr === gr).map(k => `<button class="${n < LEK[k].min ? 'av' : ''}" data-do="om" data-v="${k}"><b>${LEK[k].navn}</b><span>${LEK[k].kort}</span></button>`).join('')}</div></section>`).join('');
+function gaaTil(v, lek = '') { visning = v; valgtLek = lek; notice = ''; history.pushState(null, '', location.pathname + location.search); home(); scrollTo(0, 0); }
 function home() {
   sist = {};
-  const c = location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
   const seats = tall(10).map(i => `<div class="w ${[0, 2, 3, 6, 9].includes(i) ? 'on' : ''}"></div>`).join('');
-  app.innerHTML = `<main style="text-align:left"><div class="bus" aria-hidden="true"><div class="deck">${seats}</div><i></i><i></i></div>
-    <div><h1>${NAVN}</h1><p>${Object.keys(LEK).length} drikkeleker for 2 til ${MAX}, med hver sin mobil.</p></div>
-    ${notice ? `<div id="net" role="alert">${esc(notice)}</div>` : ''}
-    <div><label for="nm">Navnet ditt</label><input id="nm" maxlength="12" autocomplete="nickname" value="${esc(store.get('name') || '')}"></div>
-    <div><label for="cd">Romkode</label><input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="5 bokstaver" value="${esc(c)}"></div>
-    <div class="stack"><button class="go" data-do="join">Bli med</button><button data-do="create">Lag nytt rom</button></div>
-    ${maker()}</main>`;
+  const varsel = notice ? `<div id="net" role="alert">${esc(notice)}</div>` : '', rom = store.get('room');
+  const navnefelt = `<div><label for="nm">Navnet ditt</label><input id="nm" maxlength="12" autocomplete="nickname" value="${esc(store.get('name') || '')}"></div>`;
+  app.innerHTML = '<main class="hjem">' + (visning === 'navn' ? `
+    <div><p class="dim">Dere skal spille</p><h1>${LEK[valgtLek].navn}</h1><p>${LEK[valgtLek].kort}</p></div>
+    ${varsel}${navnefelt}
+    <div class="stack"><button class="go" data-do="create">Lag rom</button><button class="text" data-do="forside">Velg en annen lek</button></div>
+    ${dim('Etterpå får du en lenke og en kode du kan dele med de andre.')}`
+  : visning === 'bli' ? `
+    <div><h1>${koden() ? 'Bli med i rommet' : 'Bli med'}</h1><p>${koden() ? 'Skriv navnet ditt, så er du inne.' : 'Skriv koden du har fått av den som laget rommet.'}</p></div>
+    ${varsel}${navnefelt}
+    <div><label for="cd">Romkode</label><input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="5 bokstaver" value="${esc(koden())}"></div>
+    <div class="stack"><button class="go" data-do="join">Bli med</button><button class="text" data-do="forside">Se alle lekene</button></div>`
+  : `
+    <div class="bus" aria-hidden="true"><div class="deck">${seats}</div><i></i><i></i></div>
+    <div><h1>${NAVN}</h1><p>${Object.keys(LEK).length} drikkeleker for 2 til ${MAX}, med hver sin mobil. Velg en lek for å starte.</p></div>
+    ${varsel}${rom ? `<button class="go" data-do="tilbake">Tilbake til rom ${esc(rom)}</button>` : ''}
+    <div class="acts"><button data-do="blimed">Jeg har en kode</button><button data-do="tilfeldig">Overrask oss</button></div>
+    ${lekeliste()}`) + maker() + '</main>';
 }
 const dialog = h => { const d = $('#menu'); d.innerHTML = `<div class="stack">${h}</div>`; if (!d.open) d.showModal(); d.scrollTop = 0; };
 const regler = L => `<ol>${L.regler.map(r => `<li>${r}</li>`).join('')}</ol>`;
 const DO = {
-  create() { go(rid(5), true); }, join() { go($('#cd').value.trim().toUpperCase(), false); },
+  create() { go(rid(5), true); }, forside() { gaaTil('forside'); }, blimed() { gaaTil('bli'); $('#nm').value ? $('#cd').focus() : $('#nm').focus(); },
+  tilbake() { const r = store.get('room'), n = store.get('name'); if (r && n) { history.pushState(null, '', '#' + r); gjenoppta(r, n); } },
+  lagrom(v) { $('#menu').close(); gaaTil('navn', v); if (!$('#nm').value) $('#nm').focus(); },
+  foresla(v) { $('#menu').close(); act({t: 'foresla', v}); scrollTo(0, 0); },
+  join() { go($('#cd').value.trim().toUpperCase(), false); },
   g(v, el) {
     const now = Date.now(); if (now - trykket < 400 || !S?.g) return;   // hindrer dobbelttrykk
     let x;
@@ -1727,12 +1754,13 @@ const DO = {
     trykket = now; act({t: 'g', k: el.dataset.k, v: x});
   },
   om(v) {
-    const L = LEK[v], faa = S.players.length < L.min;
+    const L = LEK[v], faa = S && S.players.length < L.min;
     dialog(`<h2>${L.navn}</h2>${L.utstyr ? `<p class="dim">Dere trenger: ${L.utstyr.toLowerCase()}.</p>` : ''}${regler(L)}` +
-      (isLead() ? `<button class="go" data-do="velg" data-v="${v}" ${faa ? 'disabled' : ''}>${faa ? `Dere må være minst ${L.min}` : 'Start ' + L.navn}</button>` : `<p class="dim">${navn(leader())} kan starte leken.</p>`) + '<button class="text" data-do="close">Tilbake</button>');
+      (!S ? `${L.min > 2 ? dim(`Dere må være minst ${L.min}.`) : ''}<button class="go" data-do="lagrom" data-v="${v}">Spill ${L.navn}</button>`
+        : isLead() ? (!faa ? `<button class="go" data-do="velg" data-v="${v}">Start ${L.navn}</button>` : dim(`Dere må være minst ${L.min} for å starte.`) + (S.valgt === v ? '' : `<button class="go" data-do="foresla" data-v="${v}">Velg ${L.navn}</button>`)) : `<p class="dim">${navn(leader())} kan starte leken.</p>`) + '<button class="text" data-do="close">Tilbake</button>');
   },
   velg(v) { $('#menu').close(); act({t: 'velg', v}); scrollTo(0, 0); },
-  tilfeldig() { const k = Object.keys(LEK).filter(k => S.players.length >= LEK[k].min && !LEK[k].utstyr); DO.om(en(k)); },
+  tilfeldig() { const k = Object.keys(LEK).filter(k => (!S || S.players.length >= LEK[k].min) && !LEK[k].utstyr); DO.om(en(k)); },
   hopp: () => act({t: 'hopp'}),
   stopp() { $('#menu').close(); act({t: 'stopp'}); scrollTo(0, 0); },
   qr() {
@@ -1752,7 +1780,7 @@ const DO = {
   leave() {
     if ($('#menu').open) $('#menu').close();
     if (S && find(S, me)) { busy = 0; act({t: 'remove', who: me}); }
-    if (code) disconnect(); busy = 0; notice = ''; history.replaceState(null, '', location.pathname + location.search); home();
+    if (code) disconnect(); busy = 0; notice = ''; visning = 'forside'; history.replaceState(null, '', location.pathname + location.search); home();
   },
   async share(_, el) {
     const url = lenke();
@@ -1771,7 +1799,7 @@ let holdUr = 0;
 const slipp = () => { clearTimeout(holdUr); if (holdt) setTimeout(() => { holdt = false; if (S) draw(); }, 0); };
 document.addEventListener('pointerdown', () => { holdt = true; clearTimeout(holdUr); holdUr = setTimeout(slipp, 700); });
 for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, slipp);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { const b = e.target.closest('.stack')?.querySelector('[data-in]') || (e.target.id === 'cd' && $('[data-do=join]')); if (b) b.click(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { const b = e.target.closest('.stack')?.querySelector('[data-in]') || $('[data-do=join]') || $('[data-do=create]'); if (b) b.click(); } });
 $('#drink').addEventListener('cancel', e => e.preventDefault());
 async function stayAwake() { try { await navigator.wakeLock?.request('screen'); } catch {} }
 let hidAt = 0;
@@ -1785,12 +1813,12 @@ document.addEventListener('visibilitychange', () => {
   livstegn();
   if (S) draw();
 });
-// Tilbake i samme rom etter omlasting
+function gjenoppta(r, n) { visning = 'forside'; enter(r, n, false); const [c, k] = (store.get('seen') || '').split(':'); if (c === r) seen = Number(k) || 0; stayAwake(); }
+addEventListener('popstate', () => { if (code) return; if ($('#menu').open) $('#menu').close(); visning = koden() ? 'bli' : 'forside'; notice = ''; home(); });
+// Lenke med romkode går rett til rommet. Omlasting tar deg tilbake dit du var.
+visning = koden() ? 'bli' : 'forside';
 home();
-{
-  const r = store.get('room'), n = store.get('name'), h = location.hash.slice(1);
-  if (r && n && (!h || h === r)) { enter(r, n, false); const [c, k] = (store.get('seen') || '').split(':'); if (c === r) seen = Number(k) || 0; }
-}
+{ const r = store.get('room'), n = store.get('name'); if (r && n && koden() === r) { gjenoppta(r, n); visning = 'bli'; } }
 </script>
 </body>
 </html>
