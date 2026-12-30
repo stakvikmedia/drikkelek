@@ -1,14 +1,24 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12323a">
 <title>Drikkelek</title>
 <meta name="author" content="Stakvik Media">
-<meta name="description" content="25 drikkeleker for 2 til 10, med hver sin mobil.">
-<meta property="og:title" content="Drikkelek">
-<meta property="og:description" content="25 drikkeleker for 2 til 10, med hver sin mobil.">
+<meta name="description" content="25 drikkeleker for 2 til 10. Velg en lek, del lenken og spill sammen, alle på sin egen mobil. Gratis og uten innlogging.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:title" content="Drikkelek: 25 leker, én lenke">
+<meta property="og:description" content="Velg en lek, del lenken og spill sammen, alle på sin egen mobil. Gratis og uten innlogging.">
+<meta property="og:image" content="https://raw.githubusercontent.com/stakvikmedia/drikkelek/main/deling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="apple-mobile-web-app-title" content="Drikkelek">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#12323a;--road:#0b2228;--ink:#f6f1e4;--dim:#a9c0c2;--red:#d9252b;--deep:#a3161d;--lit:#ffd972;--glass:#1d4a55;--paper:#fffdf6;--line:#2b545d}
@@ -97,6 +107,29 @@ details summary{min-height:44px;display:flex;align-items:center;justify-content:
 .neste{display:grid;gap:2px;justify-items:center}.neste p{font-size:30px}.neste .text{color:#a3161d}
 .w small{white-space:nowrap;overflow:hidden}
 @media(max-width:360px){.w,.low .w{padding-left:1px;padding-right:1px}.w span{font-size:13px;text-overflow:clip}.w small{font-size:12px}}
+.ik{width:44px;height:44px;flex:none;display:block}
+.merke{display:flex;align-items:center;gap:8px}.merke .ik{width:32px;height:32px}
+.hjem{justify-content:flex-start;padding-top:8px}.hjem.navn>.ik{width:72px;height:72px}
+.topp{display:grid;gap:18px;margin-bottom:6px}.hjem h1{font-size:clamp(34px,10.5vw,46px);text-wrap:balance}
+.utvalg{display:grid;gap:18px;text-align:left}
+.filter{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:4px 16px;scrollbar-width:none}.filter::-webkit-scrollbar{display:none}
+.filter button{flex:none;min-height:44px;padding:6px 16px;border-radius:22px;background:none;border:2px solid var(--line);font-size:16px;white-space:nowrap}.filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#14181a}
+.leker button{padding:14px 12px;gap:4px}.leker .ik{margin-bottom:6px}.leker small{font-size:13px;font-weight:700;color:var(--lit)}
+.tittel{display:flex;align-items:center;gap:12px}
+.slik{margin-top:14px;display:grid;gap:12px}.slik ol{list-style:none;padding:0;counter-reset:n;display:grid;gap:14px}.slik li{counter-increment:n;margin:0;display:grid;grid-template-columns:40px 1fr;column-gap:12px;color:var(--dim)}.slik li::before{content:counter(n);grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--lit);color:#2a1d00;font-weight:900;font-size:20px;display:grid;place-items:center}.slik b{color:var(--ink);font-weight:900}
+footer{display:grid;gap:8px;margin-top:10px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}footer a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+@media(min-width:800px){#app:has(.forside){max-width:1080px;padding-inline:32px}.forside .topp{grid-template-columns:1fr 1fr;align-items:center;gap:48px;padding:24px 0}.forside .leker{grid-template-columns:repeat(4,minmax(0,1fr))}.forside .slik ol{grid-template-columns:repeat(3,1fr);gap:24px}.forside .filter{margin:0;padding:4px 0}}
+.helt{display:block;width:min(100%,250px);margin:0 auto -4px;overflow:visible}.opp{animation:opp .6s cubic-bezier(.2,.9,.3,1.25) backwards}.t2{animation-delay:.08s}.t3{animation-delay:.16s}.t4{animation-delay:.24s}.t5{animation-delay:.3s}
+@keyframes opp{from{transform:translateY(110px) scale(.5)}}
+@media(prefers-reduced-motion:reduce){.opp{animation:none}}
+@media(min-width:800px){.helt{width:360px}}
+.bordet{background:var(--road);border-radius:16px;padding:10px}.deck{grid-template-columns:repeat(var(--k,5),minmax(0,1fr))}.bordet .deck{gap:8px}.bordet button.w{box-shadow:0 0 0 2px var(--paper)}.bordet .w{min-height:54px;padding:6px 8px;border-radius:10px;transition:background .2s}.bordet .w span{font-size:16px;text-overflow:ellipsis}
+.ledig{background:none;border:2px dashed var(--line);color:var(--dim)}.bordet .ledig small{white-space:normal}
+.mintur #app::before{content:"";position:fixed;inset:0;border:5px solid var(--lit);pointer-events:none;z-index:5;animation:tur .5s ease-out}@keyframes tur{from{border-width:26px;opacity:0}}
+.kveld{text-align:left;display:grid;gap:4px}.titler{display:grid;margin-top:6px;background:var(--road);border-radius:14px;padding:4px 16px}.titler div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:11px 0}.titler div+div{border-top:1px solid var(--line)}.titler small{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--lit)}.titler b{font-weight:900;font-size:19px;overflow-wrap:anywhere}.titler span{font-size:15px;color:var(--dim)}
+.leker .spilt{color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.mintur #app::before{animation:none}}
+@media(max-width:360px){.bordet{padding:8px}.bordet .w{padding:6px 5px}.bordet .w span{font-size:15px}}
 </style>
 </head>
 <body>
@@ -116,7 +149,7 @@ latt som jeg var syk for å slippe jobb eller skole
 stalket eksen på sosiale medier
 grått av en reklame
 glemt navnet på en jeg nettopp hilste på
-blitt kastet ut fra et utested
+vært sist igjen på dansegulvet
 danset på et bord
 sunget karaoke edru
 gått hjem i feil sko eller feil jakke
@@ -134,18 +167,18 @@ latt som jeg har sett en film alle snakker om
 googlet meg selv
 sovnet på kino
 sendt en melding jeg slettet før den ble lest
-hatt crush på en lærer
-hatt crush på en venns søsken
+hatt crush på en kollega
+glemt hvor jeg parkerte sykkelen
 gått på date med to forskjellige i samme uke
 strøket på oppkjøring eller teori
-kjørt i feil retning i en enveiskjørt gate
+gått feil vei på en flyplass
 glemt en bursdag jeg burde husket
 gitt bort en gave jeg selv har fått
 tisset i dusjen
-tisset ute i sentrum
-badet naken
+gått en hel dag med klesplagget på vranga
+badet med klærne på
 badet i sjøen om vinteren
-fått bot for snik på kollektivtransport
+gått på feil buss uten å si det til noen
 mistet mobilen i do
 knust skjermen på en ny mobil
 låst meg ute i undertøyet
@@ -159,7 +192,7 @@ sovnet i et møte eller en time
 sendt mail med pinlig skrivefeil til sjefen eller læreren
 spist opp maten til en jeg bor med
 skyldt på hunden eller katten
-fått nei på kino eller utested på grunn av alder
+glemt legitimasjonen hjemme
 brukt samme klær tre dager på rad
 gått en uke uten å vaske håret
 brukt under et minutt på å pusse tennene
@@ -168,7 +201,7 @@ blitt dumpet på melding
 dumpet noen på melding
 skrevet dikt eller sang til noen
 angret på en profiltekst på en datingapp
-matchet med en slektning eller kollega
+matchet med en kollega
 snakket stygt om noen som sto rett bak meg
 ledd på helt feil tidspunkt
 falt på isen foran mange folk
@@ -176,15 +209,15 @@ gått inn i en glassdør
 vinket til en som ikke vinket til meg
 kalt læreren for mamma eller pappa
 trodd på en opplagt spøk
-tapt penger på gambling
+tapt et veddemål
 vunnet noe i et lotteri eller en konkurranse
 spist pizza tre dager på rad
 spist frokost klokka tre på ettermiddagen
 drukket kaffe for å holde meg våken på nach
 sovnet først på mitt eget vorspiel
 ringt noen midt på natta og angret
-hatt bakrus på familieselskap
-spydd i en taxi, buss eller båt
+kommet for sent til et familieselskap
+blitt reisesyk i bil, buss eller båt
 gått fra en restaurant uten å like maten og sagt at den var god
 tatt med håndkle eller morgenkåpe fra hotell
 lest dagboka til noen
@@ -213,7 +246,7 @@ blir den rareste gamle personen i nabolaget
 bruker mest penger på tull
 lyver best
 lyver dårligst
-flørter seg til gratis drikke
+flørter seg til gratis dessert
 har mest rot hjemme
 lager best mat
 klarer å brenne vann
@@ -223,13 +256,13 @@ googler symptomene sine og tror det verste
 har flest ubesvarte meldinger
 stalker best på sosiale medier
 gråter på julaften
-blir kastet ut fra et utested
+blir sist igjen på dansegulvet
 tar styringen på dansegulvet
 synger høyest og surest
 får alltid viljen sin
 blir sint når de taper i spill
 jukser i brettspill
-begynner å slåss med en måke om maten
+taper maten sin til en måke
 ville vært verst å dele hotellrom med
 ville vært best å ha med på en flytur på ti timer
 sier ja til alt
@@ -254,7 +287,7 @@ ringer mamma når noe går galt
 er morgenfugl mot alle odds
 ville klart seg best i en zombieapokalypse
 hadde ofret resten av gjengen i en zombieapokalypse
-prater seg ut av en fartsbot
+prater seg ut av en parkeringsbot
 får sommerjobb i sirkus
 snakker med dyr som om de er mennesker
 har mest flaks
@@ -262,7 +295,7 @@ har mest uflaks
 burde vært stand up-komiker
 tar flest selfier
 tar lengst tid på badet
-kjører verst bil
+parkerer dårligst
 havner på feil fest
 blir venn med dørvakten
 er best å ringe klokka fire om natta`),
@@ -304,7 +337,7 @@ Spise taco hver dag | Aldri spise taco igjen
 Bli sittende fast i heis med eksen | Bli sittende fast i heis med sjefen
 Aldri mer stå i kø | Aldri mer betale for parkering
 Ha en hund som kan snakke | Ha en katt som kan kjøre bil
-Bare kunne drikke vann på fest | Bare kunne høre på russemusikk på fest
+Bare kunne høre på julemusikk på fest | Bare kunne høre på barnesanger på fest
 Bo i et hus uten vinduer | Bo i et hus uten dører
 Få alle spillene du vil ha | Få alle reisene du vil ha
 Møte ditt yngre jeg | Møte ditt eldre jeg
@@ -376,7 +409,7 @@ Bytt plass med den som sitter lengst unna
 Lag et rim om personen til høyre
 Vis det beste dansetrinnet ditt
 Selg en ting i rommet til de andre på 30 sekunder
-Spis eller drikk noe uten å bruke hendene
+Skriv navnet ditt med motsatt hånd, og la de andre gi karakter
 Hold planken i 30 sekunder
 Snakk uten å bruke ordet «jeg» til det er din tur igjen
 La personen til venstre lage en ny frisyre på deg
@@ -400,18 +433,18 @@ Gi den som snurret et kompliment
 Skål med hele rommet og hold en kort tale
 Velg neste sang
 Fortell noe ingen her vet om deg
-Klem personen til høyre
+Gi personen til høyre en high five
 Vis det første bildet i kamerarullen din
 Gjør din beste imitasjon av den som snurret
-Fortell om ditt verste minne fra en fest
+Fortell om ditt beste minne fra en fest
 Svar ja eller nei på tre spørsmål fra gjengen
 Dans til refrenget på sangen som spilles nå
-Bytt et plagg med noen til neste runde
+Bytt plass med noen til neste runde
 Snakk bare i spørsmål til neste gang flaska stopper
 Hent noe til en annen i rommet
 Si hvem i rommet som ville blitt den beste sjefen
 Fortell hva du ville kalt selvbiografien din
-Hold hånda til personen til venstre til neste runde
+Snakk med hviskestemme til neste runde
 Syng første linje av en sang du velger selv
 Fortell hvilken kjendis du ville hatt på middag
 Finn på et nytt kallenavn til den som snurret`),
@@ -426,7 +459,7 @@ Hvem her ville du latt velge antrekket ditt?
 Hvem her er dårligst til å ta en spøk?
 Hvem her er flinkest til å flørte?
 Hvem her tror at de er flinkest til å flørte?
-Hvem her ville du aldri lånt bort bilen til?
+Hvem her ville du aldri lånt bort sykkelen til?
 Hvem her ville du aldri lånt penger til?
 Hvem her har flest hemmeligheter?
 Hvem her ville forlatt deg først i en zombieapokalypse?
@@ -457,11 +490,11 @@ ting du finner på en hytte
 norske artister eller band
 land som starter på S
 ting du ikke bør si på første date
-ølmerker
+brettspill
 ting i et kjøleskap
-Disney-filmer
-fotballag i Premier League
-ting du gjør når du er bakfull
+animasjonsfilmer
+engelske fotballag
+ting du gjør på en søndag
 pålegg
 dyr med fire bein som ikke er kjæledyr
 unnskyldninger for å komme for sent
@@ -490,11 +523,11 @@ ting som er kaldt
 yrker med uniform
 ting du finner i en treningsbag
 ting naboen klager på
-karakterer fra Harry Potter
+figurer fra eventyr
 norske øyer
 ting du kan kjøpe på bensinstasjon
 frukter som ikke er røde
-måter å si at noen er full på
+måter å si hei på
 apper på mobilen din
 ting som lukter vondt
 kjente par
@@ -503,7 +536,7 @@ ting du aldri låner bort
 pizzafyll
 ting du gjør i smug`),
 bombe: linjer(`
-Ølmerker
+Brettspill
 Norske byer
 Land i Europa
 Pålegg
@@ -541,7 +574,7 @@ Ting du sier når du taper
 Instrumenter
 Kjente fornavn i verdenshistorien
 Middagsretter
-Ting på Vinmonopolet
+Ting i en matbutikk
 Ting som flyr`),
 quiz: linjer(`
 Hva er hovedstaden i Australia? | Canberra | Sydney | Melbourne | Perth
@@ -561,11 +594,11 @@ Hva er verdens største hav? | Stillehavet | Atlanterhavet | Indiahavet | Nordis
 Hvem skrev Peer Gynt? | Henrik Ibsen | Knut Hamsun | Bjørnstjerne Bjørnson | Alexander Kielland
 Hvor mange tangenter har et vanlig piano? | 88 | 76 | 96 | 64
 Hvor mange bein har en edderkopp? | 8 | 6 | 10 | 12
-Hvilket hus tilhører Harry Potter? | Griffing | Smygard | Ravnklo | Håsblås
+Hvor mange farger er det i det norske flagget? | 3 | 2 | 4 | 5
 Hva er hovedingrediensen i guacamole? | Avokado | Tomat | Agurk | Erter
 Hvilket brennevin er det i en mojito? | Rom | Gin | Vodka | Tequila
 Hva lages sake av? | Ris | Hvete | Mais | Druer
-Hvor kommer Guinness fra? | Irland | Skottland | England | Belgia
+Hvilket land er størst i verden? | Russland | Canada | Kina | USA
 Hvilken plante lages tequila av? | Agave | Aloe vera | Sukkerrør | Mais
 Hvilken by ligger Nidarosdomen i? | Trondheim | Bergen | Stavanger | Hamar
 Hvor snur Hurtigruten i nord? | Kirkenes | Tromsø | Hammerfest | Vadsø
@@ -638,7 +671,7 @@ Dramatisk musikk
 Noen skåler
 Noen baksnakker
 Noen stormer ut
-Bikini eller bar overkropp
+Solbriller innendørs
 Noen sier «strategi»
 Et klipp fra tidligere i serien`),
   'Musikk og grandprix': linjer(`
@@ -697,8 +730,8 @@ const naam = (s, id) => find(s, id)?.name || 'Noen';
 
 function drink(s, to, n, why = '', from = '') {
   const p = find(s, to); if (!p || n < 1) return;
-  p.drunk += n;
-  if (from && find(s, from)) find(s, from).given += n;
+  p.drunk += n; p.tot = (p.tot || 0) + n;
+  const f = from && find(s, from); if (f) { f.given += n; f.delt = (f.delt || 0) + n; }
   s.events.push({id: ++s.ev, to, n, why, from});
   s.events = s.events.slice(-60);
 }
@@ -717,7 +750,7 @@ const tekst = (s, key) => TEKST[key][trekk(s, key, TEKST[key].length)];
 const erLek = v => typeof v === 'string' && Object.prototype.hasOwnProperty.call(LEK, v);
 function tilMeny(s, msg = '') { s.phase = 'lobby'; s.valgt = ''; s.game = ''; s.g = null; s.msg = msg; s.players.forEach(p => { p.in = true; }); }
 function startLek(s, id) {
-  s.nr = (s.nr || 0) + 1;
+  s.nr = (s.nr || 0) + 1; s.spilt = [...new Set([...(s.spilt || []), id])];
   s.players.forEach(p => { p.in = true; p.drunk = p.given = 0; });
   Object.assign(s, {phase: 'lek', valgt: '', game: id, msg: '', events: [], g: {turn: ''}});
   LEK[id].start(s, s.g);
@@ -1006,7 +1039,7 @@ hoylav: {
 },
 
 dealer: {
-  navn: 'Fuck the Dealer', kort: 'Gjett kortet dealeren har på toppen.', gr: 'Kort', min: 2, join: true,
+  navn: 'Dealeren', kort: 'Gjett kortet dealeren har på toppen.', gr: 'Kort', min: 2, join: true,
   regler: ['Én er dealer. De andre gjetter etter tur hvilket tall eller bilde det øverste kortet har.', 'Riktig på første forsøk: dealeren drikker 4 slurker. Er det feil, får du vite om kortet er høyere eller lavere, og gjetter igjen.',
     'Riktig på andre forsøk: dealeren drikker 2. Feil igjen: du drikker differansen, men aldri mer enn 5.', 'Når tre på rad har bommet, går dealerjobben videre.'],
   start(s, g) { const a = mix(medIds(s)); Object.assign(g, {d: shuffled(), i: 0, dl: a[0], turn: neste(s, a[0]), f1: 0, bom: 0, sist: null, f: 'gjett'}); },
@@ -1144,7 +1177,7 @@ peke: stemmelek({
   view(c) {
     const {g} = c, t = medIds(c.s).map(id => [id, Object.values(g.v).filter(x => x === id).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
     return plakat('Hvem her' + (g.av ? ', skrevet av ' + c.N(g.av) : ''), esc(g.q)) +
-      (g.f === 'stem' ? `<h2>${g.v[c.me] ? 'Du peker på ' + c.N(g.v[c.me]) : 'Trykk på et navn i bussen'}</h2>` : `<div class="rows">${t.map(([id, n]) => `<div><b>${c.N(id)}</b><span>${n} ${n === 1 ? 'stemme' : 'stemmer'}</span></div>`).join('')}</div>`) + stemmebunn(c, 'Hvem her ...');
+      (g.f === 'stem' ? `<h2>${g.v[c.me] ? 'Du peker på ' + c.N(g.v[c.me]) : 'Trykk på et navn'}</h2>` : `<div class="rows">${t.map(([id, n]) => `<div><b>${c.N(id)}</b><span>${n} ${n === 1 ? 'stemme' : 'stemmer'}</span></div>`).join('')}</div>`) + stemmebunn(c, 'Hvem her ...');
   }
 }),
 
@@ -1219,7 +1252,7 @@ paranoia: {
   pick: c => c.g.f === 'spor' && c.my ? {k: 'navn', ok: id => id !== c.me} : null,
   view(c) {
     const {g} = c, w = c.N(g.turn), h = c.N(g.hvem);
-    if (g.f === 'spor') return c.my ? plakat('Bare du ser dette', esc(g.q)) + '<h2>Trykk på et navn i bussen</h2>' : `<h2>${w} har fått et hemmelig spørsmål</h2>${dim('Snart blir et navn sagt.')}`;
+    if (g.f === 'spor') return c.my ? plakat('Bare du ser dette', esc(g.q)) + '<h2>Trykk på et navn</h2>' : `<h2>${w} har fått et hemmelig spørsmål</h2>${dim('Snart blir et navn sagt.')}`;
     const topp = c.my ? plakat('Spørsmålet', esc(g.q)) : '';
     if (g.f === 'valg') return `<h2>${w} svarte ${h}</h2>` + (c.me === g.hvem ? `<p>Vil du vite hva spørsmålet var?</p><div class="acts">${btn('avslor', 0, 'Drikk 2 og få vite det', 'go')}${btn('la', 0, 'La det være')}</div>` : topp + dim(`${h} bestemmer om spørsmålet skal avsløres.`) + (c.lead ? btn('la', 0, 'Gå videre', 'text') : ''));
     return `<h2>${w} svarte ${h}</h2>` + (g.f === 'vist' ? plakat('Spørsmålet var', esc(g.q), c.ny('v' + c.s.n)) : `<p>${h} lot det være. Spørsmålet forblir hemmelig.</p>`) + (c.my || c.lead ? btn('neste', 0, 'Neste spiller', 'go') : '');
@@ -1495,6 +1528,64 @@ tv: {
 },
 };
 const GRUPPER = ['Kort', 'Spørsmål', 'Terning og flaks', 'Ved bordet'];
+// ---------- Ikoner: ett til hver lek, tegnet på 48 x 48 ----------
+const IKON = (() => {
+  const P = '#fffdf6', L = '#ffd972', R = '#d9252b', K = '#0b2228', G = '#7fa9ae';
+  const r = (x, y, w, h, f, rx = 3, mer = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${mer}/>`;
+  const o = (x, y, s, f, mer = '') => `<circle cx="${x}" cy="${y}" r="${s}" fill="${f}" ${mer}/>`;
+  const p = (d, f, mer = '') => `<path d="${d}" fill="${f}" ${mer}/>`;
+  const s = (d, f, w = 4) => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const t = (x, y, str, f, tekst) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Overpass,system-ui,sans-serif" font-weight="900" font-size="${str}" fill="${f}">${tekst}</text>`;
+  const prikker = (f, ...a) => a.map(([x, y]) => o(x, y, 2.6, f)).join('');
+  return {
+    busstur: r(4, 11, 40, 24, R, 6) + r(8, 15, 9, 9, L, 2) + r(19.5, 15, 9, 9, L, 2) + r(31, 15, 9, 9, L, 2) + o(14, 36, 5, K) + o(14, 36, 2, G) + o(34, 36, 5, K) + o(34, 36, 2, G),
+    ring: [0, 45, 90, 135, 180, 225, 270, 315].map(a => r(20, 3, 8, 11, a % 90 ? L : P, 2, `transform="rotate(${a} 24 24)"`)).join('') + p('M18 18h12l-2 13h-8z', R),
+    hoylav: s('M15 38V12M7 20l8-8 8 8', L, 5) + s('M33 10v26M25 28l8 8 8-8', R, 5),
+    dealer: r(8, 12, 21, 29, R, 4, 'transform="rotate(-12 18 26)"') + r(19, 8, 22, 31, P, 4, 'transform="rotate(8 30 24)"') + t(30, 31, 21, K, '?'),
+    hest: s('M14 9C6 21 9 40 24 40S42 21 34 9', L, 8) + prikker(K, [12.4, 18], [13, 28], [18.5, 37], [29.5, 37], [35, 28], [35.6, 18]),
+    rodsvart: r(5, 9, 19, 30, R, 4) + p('M14.5 17l5 7-5 7-5-7z', P) + r(24, 9, 19, 30, P, 4) + p('M33.5 17c2 4 6 5 6 9a3.400 3.400 0 0 1-5 2.500l1 3.500h-4l1-3.500a3.400 3.400 0 0 1-5-2.500c0-4 4-5 6-9z', K),
+    aldri: p('M9 8h30a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H24l-9 8v-8H9a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z', P) + s('M18 15.500l12 12M30 15.500l-12 12', R, 5),
+    peke: r(20, 15, 25, 8, P, 4) + r(8, 15, 20, 22, P, 6) + s('M20 26h8M20 32h7', G, 2.5) + r(2, 17, 8, 18, R, 2),
+    heller: r(5, 7, 17, 34, L, 3) + o(18, 25, 2, K) + r(26, 7, 17, 34, R, 3) + o(30, 25, 2, P),
+    nodt: p('M24 4c3 8 13 12 13 24a13 13 0 0 1-26 0c0-5 3-8 5-11 1 3 2 4 4 5 1-7 0-12 4-18z', R) + p('M24 22c2 4 6 6 6 11a6 6 0 0 1-12 0c0-5 4-7 6-11z', L),
+    logn: s('M6 12l4 4 6-8M6 26l4 4 6-8', L, 4) + s('M7 36l8 8M15 36l-8 8', R, 4) + s('M24 12h18M24 26h18', P, 5) + s('M24 40h18', R, 5),
+    paranoia: p('M3 24C10 12 38 12 45 24 38 36 10 36 3 24z', P) + o(24, 24, 8.5, R) + o(24, 24, 4, K) + o(26.500, 21.500, 1.600, P),
+    quiz: o(24, 24, 19, L) + t(24, 34, 29, K, '?'),
+    nevn: r(20, 3, 8, 6, G, 2) + o(24, 27, 18, P) + t(24, 36, 26, R, '3'),
+    meyer: r(4, 17, 23, 23, P, 5, 'transform="rotate(-10 15 28)"') + prikker(K, [11, 24.500], [20, 32.500]) + r(24, 7, 20, 20, R, 5, 'transform="rotate(12 34 17)"') + prikker(P, [34, 17]),
+    treman: r(7, 7, 34, 34, R, 8) + o(16, 16, 3.600, P) + o(24, 24, 3.600, P) + o(32, 32, 3.600, P),
+    flaske: `<g transform="rotate(40 24 24)">` + r(20.500, 2, 7, 6, R, 2) + p('M21 8h6v8c0 3 5 4 5 9v17a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4V25c0-5 5-6 5-9z', G) + r(16, 28, 16, 10, P, 0) + '</g>',
+    rulett: p('M5 14h11l-1.500 20h-8zM32 14h11l-1.500 20h-8z', P) + p('M17 10h14l-2 28H19z', P) + p('M18.300 20h11.400l-1.300 15.500h-8.800z', R) + p('M6 22h9l-.8 10H6.800zM33 22h9l-.8 10h-7.400z', G),
+    ssp: s('M14 34L34 7M34 34L14 7', P, 5) + o(11, 38, 5, 'none', `stroke="${R}" stroke-width="4"`) + o(37, 38, 5, 'none', `stroke="${R}" stroke-width="4"`) + o(24, 20.500, 2, K),
+    tjueen: r(6, 7, 36, 34, P, 6) + t(24, 33.500, 26, R, '21'),
+    bombe: o(21, 29, 15, R) + r(27, 11, 9, 8, G, 2, 'transform="rotate(40 31 15)"') + s('M34 13c3-5 6-1 9-5', L, 3) + s('M12.500 28a9 9 0 0 1 6-7', P, 3),
+    beerpong: p('M11 16h26l-4 27H15z', R) + r(9, 13, 30, 5, P, 2.500) + o(24, 7, 5, L),
+    flip: p('M16 17h16l5 24H11z', R) + r(9, 38, 30, 5, P, 2.500) + s('M12 13C17 4 31 4 36 13M36 5v8h-8', L, 3.500),
+    mynt: p('M10 20h28l-3 23H13z', G) + p('M11.500 31h25l-1.500 12H13z', P) + o(24, 11, 8, L) + o(24, 11, 4.500, 'none', `stroke="${K}" stroke-width="1.600"`),
+    tv: s('M16 4l8 8 8-8', G, 3.500) + r(4, 11, 40, 28, P, 5) + r(8, 15, 32, 20, K, 3) + p('M20 19l10 6-10 6z', L) + r(11, 39, 6, 4, P, 1) + r(31, 39, 6, 4, P, 1),
+  };
+})();
+const ikon = k => `<svg class="ik" viewBox="0 0 48 48" aria-hidden="true">${IKON[k]}</svg>`;
+// ---------- Logo: et beger med terningprikker. LOGO er merket, HELT er det store bildet på forsiden ----------
+const LOGO = `<path d="M9 13h30l-4.200 29.500a3 3 0 0 1-3 2.500H16.200a3 3 0 0 1-3-2.500z" fill="#d9252b"/><rect x="5.500" y="6" width="37" height="8.500" rx="4.250" fill="#fffdf6"/><g fill="#fffdf6"><circle cx="17.500" cy="21.500" r="3"/><circle cx="30.500" cy="21.500" r="3"/><circle cx="24" cy="29" r="3"/><circle cx="18.500" cy="36.500" r="3"/><circle cx="29.500" cy="36.500" r="3"/></g>`;
+const logo = `<svg class="ik" viewBox="0 0 48 48" aria-hidden="true">${LOGO}</svg>`;
+const HELT = (() => {
+  const P = '#fffdf6', L = '#ffd972', R = '#d9252b', D = '#a3161d', K = '#14181a', B = '#0b2228', G = '#7fa9ae';
+  const hjerte = (x, y, k, f) => `<path transform="translate(${x} ${y}) scale(${k})" fill="${f}" d="M0 9C-4 5-10 1-10-4.500A5.300 5.300 0 0 1 0-6.500 5.300 5.300 0 0 1 10-4.500C10 1 4 5 0 9z"/>`;
+  const spar = (x, y, k, f) => `<path transform="translate(${x} ${y}) scale(${k})" fill="${f}" d="M0-10C4-5 10-2 10 3.500A5 5 0 0 1 2 6.800L3.500 11h-7L-2 6.800A5 5 0 0 1-10 3.500C-10-2-4-5 0-10z"/>`;
+  const ting = (cls, x, y, v, inn) => `<g transform="translate(${x} ${y}) rotate(${v})"><g class="opp ${cls}">${inn}</g></g>`;
+  const prikk = (f, r, ...a) => a.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('');
+  return `<ellipse cx="180" cy="232" rx="150" ry="11" fill="${B}"/>` +
+    ting('t1', 124, 66, -24, `<rect x="-29" y="-42" width="58" height="80" rx="8" fill="${P}"/>${hjerte(-9, -14, 1.3, R)}`) +
+    ting('t2', 163, 48, -5, `<rect x="-29" y="-42" width="58" height="104" rx="8" fill="${L}" stroke="#12323a" stroke-width="5"/>${spar(0, -6, 1.7, K)}`) +
+    ting('t3', 226, 64, 17, `<rect x="-29" y="-29" width="58" height="58" rx="12" fill="${P}"/>${prikk(K, 5.500, [-14, -14], [14, -14], [0, 0], [-14, 14], [14, 14])}`) +
+    ting('t4', 268, 26, 0, `<circle r="14" fill="${L}"/><circle r="8" fill="none" stroke="#c99a1e" stroke-width="2.500"/>`) +
+    ting('t5', 70, 26, 0, `<circle r="10" fill="${R}"/>`) +
+    `<path d="M118 108h124l-15 117a9 9 0 0 1-9 8h-76a9 9 0 0 1-9-8z" fill="${R}"/><path d="M130.900 209h98.200l-2.100 16a9 9 0 0 1-9 8h-76a9 9 0 0 1-9-8z" fill="${D}"/>` +
+    `<rect x="103" y="90" width="154" height="28" rx="14" fill="${P}" stroke="#12323a" stroke-width="6"/>${prikk(P, 9.500, [156, 137], [204, 137], [180, 161], [158, 186], [202, 186])}` +
+    `<g transform="translate(72 208) rotate(-9)"><rect x="-19" y="-19" width="38" height="38" rx="8" fill="${L}"/>${prikk(K, 3.800, [-9, -9], [0, 0], [9, 9])}</g>` +
+    `<path d="M272 184h36l-5 46h-26z" fill="${P}"/><path d="M274.500 199h31l-3.200 27h-24.600z" fill="${G}"/>`;
+})();
 // ---------- Nettverk: første tilkoblede spiller er leder og fører spillet ----------
 const NAVN = 'Drikkelek';                                          // navnet på appen, byttes her og i <title>
 const ORGNR = '';                                                  // ni siffer, vises når det er fylt ut
@@ -1588,11 +1679,11 @@ setInterval(livstegn, 4000);
 setInterval(() => { if (S && code) draw(); }, 1000);
 function disconnect() {
   for (const l of links) { if (l.c.connected) l.c.publish(topic('on/' + me), '0', {retain: true, qos: 1, properties: KEEP}); l.c.end(); }
-  links = []; ready = false; S = null; code = ''; wasIn = false; clearInterval(joinTimer); store.set('room', '');
+  links = []; ready = false; S = null; minTur = ''; document.body.classList.remove('mintur'); code = ''; wasIn = false; clearInterval(joinTimer); store.set('room', '');
 }
 function enter(room, name, create) {
   if (typeof mqtt === 'undefined') { notice = 'Fikk ikke lastet spillet. Sjekk nettet og last siden på nytt.'; return home(); }
-  store.set('name', name); notice = ''; seen = 0; wasIn = false; sist = {};
+  store.set('name', name); notice = filter = ''; seen = 0; wasIn = false; sist = {};
   if (create) { S = newRoom(me, name); S.valgt = valgtLek; }
   connect(room); draw();
   const t0 = Date.now(); let klar = 0;
@@ -1603,15 +1694,39 @@ function enter(room, name, create) {
     const borte = ready && !S && now - klar > 6000, tregt = now - t0 > (S && !create ? 45000 : 25000);   // tregt nett får god tid, feil kode får raskt svar
     if (full || borte || tregt) {
       const msg = full || (borte ? 'Fant ikke rommet ' + room + '. Sjekk koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.');
-      disconnect(); if (create) history.replaceState(null, '', location.pathname + location.search); notice = msg; return home();
+      disconnect(); document.body.classList.remove('mintur'); if (create) history.replaceState(null, '', location.pathname + location.search); notice = msg; return home();
     }
     if (S && ready) send('act', {t: 'join', pid: me, name, id: rid(10)});
   }, 1000);
 }
 
+// ---------- Lyd: lages i nettleseren, og bare for den det gjelder ----------
+let lydPaa = store.get('lyd') !== '0', AC = null, minTur = '', smalt = 0, sisteTikk = 0;
+const vekkLyd = () => { if (!lydPaa) return; try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch {} };
+function tone(f, start, varighet, styrke = .12, type = 'triangle', til = f) {
+  if (!lydPaa || AC?.state !== 'running') return;
+  const o = AC.createOscillator(), v = AC.createGain(), t = AC.currentTime + start;
+  o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(til, t + varighet);
+  v.gain.setValueAtTime(styrke, t); v.gain.exponentialRampToValueAtTime(.0001, t + varighet);
+  o.connect(v).connect(AC.destination); o.start(t); o.stop(t + varighet);
+}
+const LYD = {
+  tur() { tone(587, 0, .16); tone(880, .11, .26); }, drikk() { tone(330, 0, .16, .16); tone(247, .14, .32, .16); },
+  tikk() { tone(1150, 0, .04, .07, 'square'); }, pang() { tone(190, 0, .75, .4, 'sawtooth', 32); tone(90, 0, .9, .4, 'square', 28); }
+};
+const rist = m => { try { navigator.vibrate?.(m); } catch {} };
+// Sier fra én gang når turen kommer til deg
+function turen() {
+  const g = S?.phase === 'lek' ? S.g : null, min = !!g && g.turn === me && g.f !== 'slutt' && find(S, me)?.in;
+  document.body.classList.toggle('mintur', !!min && aktive(S).length > 1);
+  if (g && S.game === 'bombe' && g.f === 'smell') { if (smalt !== S.n && g.turn === me) { smalt = S.n; LYD.pang(); rist([300, 80, 300]); } }
+  else if (min && minTur !== S.nr + me) { LYD.tur(); rist(60); }
+  minTur = min ? S.nr + me : '';
+}
+
 // ---------- Skjerm ----------
 const $ = q => document.querySelector(q), app = $('#app');
-const maker = () => `<footer>Laget av <b>Stakvik Media</b>${ORGNR ? `<br>Org.nr. ${ORGNR.replace(/(\d{3})(?=\d)/g, '$1 ')}` : ''}<br>© 2026 Stakvik Media</footer>`;
+const maker = () => `<footer><nav><a href="om.html" target="_blank">Om</a><a href="om.html#ansvar" target="_blank">Spill ansvarlig</a><a href="om.html#personvern" target="_blank">Personvern</a><a href="om.html#vilkaar" target="_blank">Vilkår</a></nav><p>For deg som har fylt 18 år. Slurkene kan være hva som helst, også uten alkohol.</p><p>© 2026 <b>Stakvik Media</b>${ORGNR ? `, org.nr. ${ORGNR.replace(/(\d{3})(?=\d)/g, '$1 ')}` : ''}</p></footer>`;
 let trykket = 0, seen = 0, sist = {}, holdt = false, sett = new Map(), forrigeVinkel = 0;
 const navn = id => esc(naam(S, id));
 const sync = k => { k = S.nr + ':' + k; if (!sett.has(k)) { sett.set(k, Date.now()); return true; } return false; };
@@ -1629,7 +1744,7 @@ function changed() {
     for (const d of ['#menu', '#drink']) if ($(d).open) $(d).close();
     disconnect(); visning = 'forside'; notice = 'Du er ikke lenger med i rommet.'; return home();
   }
-  draw(); showDrinks();
+  turen(); draw(); showDrinks();
 }
 function showDrinks() {
   if (!S) return;
@@ -1640,26 +1755,35 @@ function showDrinks() {
   const n = mine.reduce((a, e) => a + (Number(e.n) || 0), 0), fra = [...new Set(mine.map(e => e.from).filter(Boolean))], why = [...new Set(mine.map(e => e.why).filter(Boolean))];
   d.dataset.last = Math.max(...mine.map(e => e.id));
   d.innerHTML = `<div class="stack"><h2>Drikk</h2><strong>${n}</strong><h2>${n === 1 ? 'slurk' : 'slurker'}</h2>${fra.length ? `<p>Fra ${ogliste(fra.map(navn))}</p>` : ''}${why.map(w => `<p>${esc(w)}</p>`).join('')}<button class="go" data-do="drunk">Skål</button></div>`;
-  if (!d.open) { d.showModal(); try { navigator.vibrate?.(200); } catch {} }
+  if (!d.open) { d.showModal(); if (S.game !== 'bombe') { LYD.drikk(); rist(200); } }
 }
 function buss() {
   const L = S.phase === 'lek' ? LEK[S.game] : null, c = L ? ctx() : null, pick = L && c.p.in && !busy && L.pick ? L.pick(c) : null, n = S.players.length;
-  return `<div class="bus low"><div class="deck">${tall(n <= 5 ? 5 : MAX).map(i => {
-    const p = S.players[i]; if (!p) return '<div class="w empty"></div>';
+  const iBuss = S.game === 'busstur', plasser = iBuss ? (n <= 5 ? 5 : MAX) : !L && n < MAX ? n + 1 : n, kol = iBuss ? 5 : plasser > 9 ? 4 : plasser === 3 || plasser > 4 ? 3 : 2;
+  return `<div class="${iBuss ? 'bus low' : 'bordet'}"><div class="deck" style="--k:${kol}">${tall(plasser).map(i => {
+    const p = S.players[i]; if (!p) return iBuss ? '<div class="w empty"></div>' : `<div class="w ledig"><small>Plass til ${MAX - n} til</small></div>`;
     const off = !online(p.id), on = !off && (L ? p.in && L.on?.(S, p, vent) : true), v = pick?.valgt === p.id;
     const sub = off ? 'borte' : !L ? (p.id === leader() ? 'leder' : 'klar') : !p.in ? 'venter' : L.sub?.(S, p) || Number(p.drunk) + ' sl.';
     const cls = `w ${on ? 'on' : ''} ${off || !p.in ? 'off' : ''} ${p.id === me ? 'me' : ''} ${v ? 'valgt' : ''}`, body = `<span>${esc(p.name)}</span><small>${esc(sub)}</small>`;
     return pick && p.in && pick.ok(p.id) ? `<button class="${cls}" data-do="g" data-k="${pick.k}" data-v="${esc(JSON.stringify(p.id))}" aria-label="Velg ${esc(p.name)}">${body}</button>` : `<div class="${cls}">${body}</div>`;
-  }).join('')}</div><i></i><i></i></div>`;
+  }).join('')}</div>${iBuss ? '<i></i><i></i>' : ''}</div>`;
 }
 const lenke = () => location.href.split(/[?#]/)[0] + '#' + code;
+// Titler for kvelden. En tittel deles ut bare når den skiller noen fra de andre.
+function kvelden() {
+  const spilt = (S.spilt || []).length, pp = S.players; if (!spilt || pp.length < 2) return '';
+  const best = (f, maks) => { const v = pp.map(f), m = maks ? Math.max(...v) : Math.min(...v), hvem = pp.filter(p => f(p) === m); return hvem.length > 2 || hvem.length === pp.length || (maks && !m) ? null : [ogliste(hvem.map(p => esc(p.name))), m]; };
+  const tot = p => Number(p.tot) || 0, delt = p => Number(p.delt) || 0, rad = (t, x, etter) => x ? `<div><small>${t}</small><b>${x[0]}</b><span>${etter(x[1])}</span></div>` : '';
+  const titler = rad('Mest uheldig', best(tot, true), n => 'fikk ' + slurk(n)) + rad('Mest raus', best(delt, true), n => 'delte ut ' + slurk(n)) + rad('Slapp billigst', best(tot, false), n => n ? 'bare ' + slurk(n) : 'ingen slurker');
+  return titler ? `<section class="kveld"><h2>Kvelden så langt</h2><p class="dim">${spilt === 1 ? 'Én lek' : spilt + ' leker'} spilt</p><div class="titler">${titler}</div></section>` : '';
+}
 function lobby() {
   const n = S.players.length, V = erLek(S.valgt) ? LEK[S.valgt] : null;
   return (S.msg ? `<div id="msg" class="info" role="status">${esc(S.msg)}</div>` : '') +
     `<div class="rom"><div><p class="dim">Romkode</p><p class="code">${esc(code)}</p></div><div class="stack"><button class="${n < 2 ? 'go' : ''}" data-do="share">Del lenken</button><button class="text" data-do="qr">Vis QR-kode</button></div></div>` +
-    (V ? `<div class="q neste"><small>Neste lek</small><p>${V.navn}</p><span>${V.utstyr ? `Dere trenger ${V.utstyr[0].toLowerCase() + V.utstyr.slice(1)}.` : V.kort}</span><button class="text" data-do="om" data-v="${S.valgt}">Se reglene</button></div>` +
+    (V ? `<div class="q neste">${ikon(S.valgt)}<small>Neste lek</small><p>${V.navn}</p><span>${V.utstyr ? `Dere trenger ${V.utstyr[0].toLowerCase() + V.utstyr.slice(1)}.` : V.kort}</span><button class="text" data-do="om" data-v="${S.valgt}">Se reglene</button></div>` +
       (isLead() ? `<button class="${n < V.min ? '' : 'go'}" data-do="velg" data-v="${S.valgt}" ${n < V.min ? 'disabled' : ''}>${n < V.min ? `Venter på flere. Dere må være minst ${V.min}` : 'Start ' + V.navn}</button>` : dim(`${navn(leader())} starter når alle er inne.`)) : '') +
-    `<div><h2>${!isLead() ? 'Alle lekene' : V ? 'Eller velg en annen' : 'Velg en lek'}</h2>${dim(!isLead() ? `${navn(leader())} velger. Trykk på en lek for å se reglene.` : V ? '' : n < 2 ? 'Få med minst én til, så kan dere starte.' : 'Trykk på en lek for å se reglene og starte.')}</div>` +
+    kvelden() + `<div><h2>${!isLead() ? 'Alle lekene' : V ? 'Eller velg en annen' : 'Velg en lek'}</h2>${dim(!isLead() ? `${navn(leader())} velger. Trykk på en lek for å se reglene.` : V ? '' : n < 2 ? 'Få med minst én til, så kan dere starte.' : 'Trykk på en lek for å se reglene og starte.')}</div>` +
     (isLead() && !V && n > 1 ? '<button class="go" data-do="tilfeldig">Overrask oss</button>' : '') +
     lekeliste(n) + maker();
 }
@@ -1674,7 +1798,7 @@ function draw() {
   if (!code || holdt) return;
   if (!S || !find(S, me)) return sett_inn({hele: `<main><h2>Går inn i ${esc(code)}</h2><p class="dim">Et øyeblikk.</p><button class="text" data-do="leave">Avbryt</button></main>`});
   const L = S.phase === 'lek' ? LEK[S.game] : null;
-  sett_inn({topp: `<b>${L ? L.navn : NAVN}</b><button data-do="menu">Meny</button>`, nett: linked() ? '' : '<div id="net" role="status">Kobler til på nytt</div>', buss: buss(), midt: L ? lekskjerm() : lobby()});
+  sett_inn({topp: `<b class="merke">${L ? ikon(S.game) : logo}${L ? L.navn : NAVN}</b><button data-do="menu">Meny</button>`, nett: linked() ? '' : '<div id="net" role="status">Kobler til på nytt</div>', buss: buss(), midt: L ? lekskjerm() : lobby()});
   document.body.classList.toggle('opptatt', !!busy);
   const f = $('.flaske');
   if (f) { const a = Number(f.dataset.a), t = vent('fl' + a); if (S.g.f === 'truffet' && t < 2500 && !f.getAnimations?.().length && f.animate) { const an = f.animate([{transform: `rotate(${forrigeVinkel}deg)`}, {transform: `rotate(${a}deg)`}], {duration: 2500, easing: 'cubic-bezier(.15,.7,.2,1)'}); an.currentTime = t; } else if (t >= 2500 || S.g.f === 'snurr') forrigeVinkel = a % 360; }
@@ -1705,21 +1829,21 @@ setInterval(() => {
   const L = LEK[S.game];
   if (isLead() && L.due?.(S.g, Date.now())) commit({t: 'tick', pid: me, n: S.n});
   if (S && S.phase === 'lek' && LEK[S.game].live) draw();
+  if (S?.game === 'bombe' && S.g?.f === 'tikk' && S.g.turn === me && Date.now() - sisteTikk > 480) { sisteTikk = Date.now(); LYD.tikk(); }
   klokker();
 }, 100);
 
 // Forsiden: velg lek først, så navn, så rom. «bli» er siden for dem som har fått en kode eller lenke.
-let visning = 'forside', valgtLek = '';
+let visning = 'forside', valgtLek = '', filter = '';
 const koden = () => location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
-const lekeliste = (n = MAX) => GRUPPER.map(gr => `<section class="gr"><h2>${gr}</h2><div class="leker">${Object.keys(LEK).filter(k => LEK[k].gr === gr).map(k => `<button class="${n < LEK[k].min ? 'av' : ''}" data-do="om" data-v="${k}"><b>${LEK[k].navn}</b><span>${LEK[k].kort}</span></button>`).join('')}</div></section>`).join('');
-function gaaTil(v, lek = '') { visning = v; valgtLek = lek; notice = ''; history.pushState(null, '', location.pathname + location.search); home(); scrollTo(0, 0); }
+const lekeliste = (n = MAX) => `<div class="utvalg" data-n="${n}"><div class="filter" role="group" aria-label="Vis leker">${['', ...GRUPPER].map(gr => `<button data-do="filter" data-v="${gr}" aria-pressed="${filter === gr}">${gr || 'Alle'}</button>`).join('')}</div>${GRUPPER.filter(gr => !filter || gr === filter).map(gr => `<section class="gr"><h2>${gr}</h2><div class="leker">${Object.keys(LEK).filter(k => LEK[k].gr === gr).map(k => `<button class="${n < LEK[k].min ? 'av' : ''}" data-do="om" data-v="${k}">${ikon(k)}<b>${LEK[k].navn}</b><span>${LEK[k].kort}</span>${S?.spilt?.includes(k) ? '<small class="spilt">Spilt i kveld</small>' : LEK[k].min > 2 ? `<small>Fra ${LEK[k].min} spillere</small>` : ''}</button>`).join('')}</div></section>`).join('')}</div>`;
+function gaaTil(v, lek = '') { visning = v; valgtLek = lek; filter = ''; notice = ''; history.pushState(null, '', location.pathname + location.search); home(); scrollTo(0, 0); }
 function home() {
   sist = {};
-  const seats = tall(10).map(i => `<div class="w ${[0, 2, 3, 6, 9].includes(i) ? 'on' : ''}"></div>`).join('');
   const varsel = notice ? `<div id="net" role="alert">${esc(notice)}</div>` : '', rom = store.get('room');
   const navnefelt = `<div><label for="nm">Navnet ditt</label><input id="nm" maxlength="12" autocomplete="nickname" value="${esc(store.get('name') || '')}"></div>`;
-  app.innerHTML = '<main class="hjem">' + (visning === 'navn' ? `
-    <div><p class="dim">Dere skal spille</p><h1>${LEK[valgtLek].navn}</h1><p>${LEK[valgtLek].kort}</p></div>
+  app.innerHTML = `<header><b class="merke">${logo}${NAVN}</b>${visning === 'forside' ? '<button data-do="blimed">Jeg har en kode</button>' : ''}</header><main class="hjem ${visning}">` + (visning === 'navn' ? `
+    ${ikon(valgtLek)}<div><p class="dim">Dere skal spille</p><h1>${LEK[valgtLek].navn}</h1><p>${LEK[valgtLek].kort}</p></div>
     ${varsel}${navnefelt}
     <div class="stack"><button class="go" data-do="create">Lag rom</button><button class="text" data-do="forside">Velg en annen lek</button></div>
     ${dim('Etterpå får du en lenke og en kode du kan dele med de andre.')}`
@@ -1729,11 +1853,12 @@ function home() {
     <div><label for="cd">Romkode</label><input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="5 bokstaver" value="${esc(koden())}"></div>
     <div class="stack"><button class="go" data-do="join">Bli med</button><button class="text" data-do="forside">Se alle lekene</button></div>`
   : `
-    <div class="bus" aria-hidden="true"><div class="deck">${seats}</div><i></i><i></i></div>
-    <div><h1>${NAVN}</h1><p>${Object.keys(LEK).length} drikkeleker for 2 til ${MAX}, med hver sin mobil. Velg en lek for å starte.</p></div>
+    <section class="topp"><svg class="helt" viewBox="40 0 280 244" aria-hidden="true">${HELT}</svg>
+    <div class="stack"><h1>Velg en lek og sett i gang</h1><p>${Object.keys(LEK).length} drikkeleker for 2 til ${MAX}. Alle spiller på sin egen mobil. Gratis, uten innlogging.</p>
     ${varsel}${rom ? `<button class="go" data-do="tilbake">Tilbake til rom ${esc(rom)}</button>` : ''}
-    <div class="acts"><button data-do="blimed">Jeg har en kode</button><button data-do="tilfeldig">Overrask oss</button></div>
-    ${lekeliste()}`) + maker() + '</main>';
+    <button class="${rom ? '' : 'go'}" data-do="tilfeldig">Overrask oss</button></div></section>
+    ${lekeliste()}
+    <section class="slik"><h2>Slik funker det</h2><ol><li><b>Velg en lek</b>Les reglene og lag et rom.</li><li><b>Del lenken</b>De andre åpner den og skriver navnet sitt.</li><li><b>Spill sammen</b>Appen holder styr på tur, regler og slurker.</li></ol></section>`) + maker() + '</main>';
 }
 const dialog = h => { const d = $('#menu'); d.innerHTML = `<div class="stack">${h}</div>`; if (!d.open) d.showModal(); d.scrollTop = 0; };
 const regler = L => `<ol>${L.regler.map(r => `<li>${r}</li>`).join('')}</ol>`;
@@ -1755,12 +1880,12 @@ const DO = {
   },
   om(v) {
     const L = LEK[v], faa = S && S.players.length < L.min;
-    dialog(`<h2>${L.navn}</h2>${L.utstyr ? `<p class="dim">Dere trenger: ${L.utstyr.toLowerCase()}.</p>` : ''}${regler(L)}` +
+    dialog(`<div class="tittel">${ikon(v)}<h2>${L.navn}</h2></div>${L.utstyr ? `<p class="dim">Dere trenger: ${L.utstyr.toLowerCase()}.</p>` : ''}${regler(L)}` +
       (!S ? `${L.min > 2 ? dim(`Dere må være minst ${L.min}.`) : ''}<button class="go" data-do="lagrom" data-v="${v}">Spill ${L.navn}</button>`
         : isLead() ? (!faa ? `<button class="go" data-do="velg" data-v="${v}">Start ${L.navn}</button>` : dim(`Dere må være minst ${L.min} for å starte.`) + (S.valgt === v ? '' : `<button class="go" data-do="foresla" data-v="${v}">Velg ${L.navn}</button>`)) : `<p class="dim">${navn(leader())} kan starte leken.</p>`) + '<button class="text" data-do="close">Tilbake</button>');
   },
   velg(v) { $('#menu').close(); act({t: 'velg', v}); scrollTo(0, 0); },
-  tilfeldig() { const k = Object.keys(LEK).filter(k => (!S || S.players.length >= LEK[k].min) && !LEK[k].utstyr); DO.om(en(k)); },
+  tilfeldig() { const k = Object.keys(LEK).filter(k => (!S || S.players.length >= LEK[k].min) && !LEK[k].utstyr), nye = k.filter(x => !S?.spilt?.includes(x)); DO.om(en(nye.length ? nye : k)); },
   hopp: () => act({t: 'hopp'}),
   stopp() { $('#menu').close(); act({t: 'stopp'}); scrollTo(0, 0); },
   qr() {
@@ -1771,11 +1896,13 @@ const DO = {
   menu() {
     const L = S.phase === 'lek' ? LEK[S.game] : null;
     dialog((L ? `<h2>${L.navn}</h2>${regler(L)}` : `<h2>Rom ${esc(code)}</h2>`) +
-      `<button class="go" data-do="close">Tilbake</button>${L ? '<button data-do="qr">Få med flere</button>' : ''}${L && isLead() ? '<button data-do="stopp">Bytt lek</button>' : ''}` +
+      `<button class="go" data-do="close">Tilbake</button><button data-do="lyd">${lydPaa ? 'Slå av lyden' : 'Slå på lyden'}</button>${L ? '<button data-do="qr">Få med flere</button>' : ''}${L && isLead() ? '<button data-do="stopp">Bytt lek</button>' : ''}` +
       (isLead() && S.players.length > 1 ? `<div class="rows">${S.players.filter(p => p.id !== me).map(p => `<div><b>${esc(p.name)}</b><button data-do="kick" data-v="${esc(p.id)}">Fjern</button></div>`).join('')}</div>` : '') +
       `<button class="text" data-do="leave">Forlat rommet</button>${maker()}`);
   },
   close: () => $('#menu').close(),
+  lyd() { lydPaa = !lydPaa; store.set('lyd', lydPaa ? '1' : '0'); vekkLyd(); setTimeout(LYD.tur, 60); DO.menu(); },
+  filter(v) { filter = v; const u = $('.utvalg'), x = u.querySelector('.filter').scrollLeft; u.outerHTML = lekeliste(Number(u.dataset.n)); $('.filter').scrollLeft = x; $(`.filter [data-v="${v}"]`).focus({preventScroll: true}); if (S) draw(); },
   kick(v) { $('#menu').close(); act({t: 'remove', who: v}); },
   leave() {
     if ($('#menu').open) $('#menu').close();
@@ -1799,6 +1926,7 @@ let holdUr = 0;
 const slipp = () => { clearTimeout(holdUr); if (holdt) setTimeout(() => { holdt = false; if (S) draw(); }, 0); };
 document.addEventListener('pointerdown', () => { holdt = true; clearTimeout(holdUr); holdUr = setTimeout(slipp, 700); });
 for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, slipp);
+document.addEventListener('click', vekkLyd, true);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { const b = e.target.closest('.stack')?.querySelector('[data-in]') || $('[data-do=join]') || $('[data-do=create]'); if (b) b.click(); } });
 $('#drink').addEventListener('cancel', e => e.preventDefault());
 async function stayAwake() { try { await navigator.wakeLock?.request('screen'); } catch {} }
