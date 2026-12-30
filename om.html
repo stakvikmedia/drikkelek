@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12323a">
-<title>Om Drikkelek: ansvar, personvern og vilkår</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Om Drikkelek: hjelp, kontakt og vilkår</title>
 <meta name="author" content="Stakvik Media">
-<meta name="description" content="Hvem som står bak Drikkelek, hvordan dere spiller ansvarlig, og hva som skjer med opplysningene dine.">
+<meta name="description" content="Hvem som står bak Drikkelek, hvordan du får hjelp, og hvordan dere spiller ansvarlig.">
 <link rel="icon" href="ikon-192.png">
 <link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
@@ -24,14 +26,36 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{min-height:44px;display:inline-
 :focus-visible{outline:3px solid #ffd972;outline-offset:2px}
 .dim{color:#a9c0c2;font-size:15px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h3{font-size:19px;font-weight:900;margin:26px 0 6px}
+button{font:inherit;font-weight:700;min-height:52px;border:0;border-radius:12px;padding:8px 18px;background:#ffd972;color:#2a1d00;cursor:pointer}
+dl{margin:0 0 14px;background:#0b2228;border-radius:14px;padding:4px 18px}dl div{padding:13px 0}dl div+div{border-top:1px solid #2b545d}dt{font-weight:900}dd{margin:0;color:#d3dedd;overflow-wrap:anywhere}
+.topp{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;justify-content:space-between}
 </style>
 </head>
 <body>
 <main>
 <a class="knapp" href="./index.html">Til lekene</a>
 <h1>Om Drikkelek</h1>
-<p>Drikkelek samler 25 selskapsleker på ett sted. Én lager et rom, de andre blir med via en lenke, og alle spiller på sin egen mobil. Appen er gratis og laget av Stakvik Media.</p>
-<nav aria-label="På denne siden"><a href="#ansvar">Spill ansvarlig</a><a href="#personvern">Personvern</a><a href="#vilkaar">Vilkår</a></nav>
+<p>Drikkelek samler 25 selskapsleker på ett sted. Én lager et rom, de andre blir med via en lenke, og alle spiller på sin egen mobil. Appen er gratis og laget av Stakvik Media i Kristiansund.</p>
+<nav aria-label="På denne siden"><a href="#hjelp">Hjelp</a><a href="#kontakt">Kontakt</a><a href="#ansvar">Spill ansvarlig</a><a href="#vilkaar">Vilkår</a><a href="personvern.html">Personvern</a></nav>
+
+<h2 id="hjelp">Hjelp</h2>
+<h3>Jeg kommer ikke inn i rommet</h3>
+<p>Sjekk at koden har fem bokstaver og er skrevet riktig. Minst én av de andre må ha rommet åpent. Hjelper ikke det, last siden på nytt eller bytt mellom wifi og mobilnett.</p>
+<h3>Jeg lukket siden midt i en lek</h3>
+<p>Åpne lenken på nytt. Er du på samme mobil og i samme nettleser, kommer du rett tilbake til plassen din.</p>
+<h3>Leken står fast fordi noen er borte</h3>
+<p>Lederen kan hoppe over den som er borte, eller fjerne spilleren i menyen. Forsvinner lederen, tar en annen over av seg selv.</p>
+<h3>Hvor mange kan være med?</h3>
+<p>Opptil 10 i hvert rom. De fleste lekene går fra 2 spillere, noen fra 3.</p>
+
+<h2 id="kontakt">Kontakt</h2>
+<dl>
+<div><dt>Hjelp og feil</dt><dd><a href="mailto:support@stakvikmedia.no">support@stakvikmedia.no</a></dd></div>
+<div><dt>Samarbeid og andre spørsmål</dt><dd><a href="mailto:contact@stakvikmedia.no">contact@stakvikmedia.no</a></dd></div>
+<div><dt>Hvem som står bak</dt><dd>Stakvik Media, Kristiansund<!--ORGNR--><br><a href="https://stakvikmedia.no" target="_blank" rel="noopener">stakvikmedia.no</a></dd></div>
+</dl>
+<p>Melder du en feil, skriv gjerne hvilken lek det gjelder, og hvilken mobil du bruker.</p>
 
 <h2 id="ansvar">Spill ansvarlig</h2>
 <p>Drikkelek er for deg som har fylt 18 år. For å drikke brennevin må du være 20.</p>
@@ -44,19 +68,15 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{min-height:44px;display:inline-
 </ul>
 <p>Er du bekymret for hvor mye du eller andre drikker, kan fastlegen hjelpe. Haster det, ring legevakten på 116 117.</p>
 
-<h2 id="personvern">Personvern</h2>
-<p>Du trenger ingen konto, og vi ber aldri om e-post eller telefonnummer. Appen har ingen reklame og ingen sporing.</p>
-<p><b>Dette lagres på mobilen din:</b> navnet du skriver, en tilfeldig spiller-ID, den siste romkoden og om lyden er på. Du fjerner det ved å slette nettstedsdata i nettleseren.</p>
-<p><b>Dette deles når du spiller:</b> navnet ditt, svarene dine og stillingen gjennom kvelden. Mobilene snakker sammen gjennom to åpne meldingstjenere, drevet av EMQX og HiveMQ. Tjenerne er delt med andre, så innholdet er ikke hemmelig. Bruk gjerne et kallenavn, og ikke skriv noe privat eller sensitivt i spillet. Et rom slettes senest 12 timer etter siste aktivitet.</p>
-<p><b>Tjenester som ser IP-adressen din:</b> siden hentes fra GitHub, skriften fra Google Fonts og programbiblioteker fra jsDelivr. De og meldingstjenerne mottar IP-adressen din, slik alle nettsteder gjør.</p>
-
 <h2 id="vilkaar">Vilkår</h2>
 <ul>
 <li>Du må ha fylt 18 år for å bruke Drikkelek.</li>
 <li>Du bestemmer selv hva og hvor mye du drikker, og hvilke oppgaver du gjør.</li>
 <li>Appen er gratis og leveres som den er. Vi kan ikke love at den alltid er tilgjengelig eller uten feil.</li>
 <li>Ikke skriv noe som er ulovlig, truende eller krenkende i navn, regler og spørsmål.</li>
+<li>Navnet, designet og tekstene tilhører Stakvik Media. Spør oss før du bruker dem i noe eget.</li>
 <li>Vi kan endre lekene og vilkårene. Den nyeste utgaven ligger alltid her.</li>
+<li>Norsk lov gjelder. Vilkårene begrenser ikke rettighetene du har som forbruker.</li>
 </ul>
 <p class="dim">Sist oppdatert 30. desember 2026. © 2026 Stakvik Media.</p>
 </main>

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12323a">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://raw.githubusercontent.com; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; worker-src blob:; manifest-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Drikkelek</title>
 <meta name="author" content="Stakvik Media">
 <meta name="description" content="25 drikkeleker for 2 til 10. Velg en lek, del lenken og spill sammen, alle på sin egen mobil. Gratis og uten innlogging.">
@@ -136,8 +138,8 @@ footer{display:grid;gap:8px;margin-top:10px}footer nav{display:flex;flex-wrap:wr
 <div id="app"></div>
 <dialog id="drink"></dialog>
 <dialog id="menu"></dialog>
-<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" integrity="sha384-u4uqeACkFcoKl57rBQJHVGDd1pqhW4w8X3WjTu1ZksPdxoLqdt34jpoNkJisE25W" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous"></script>
 <script>
 // ---------- Innhold: spørsmål, påstander og oppgaver ----------
 const linjer = t => t.trim().split('\n').map(x => x.trim()).filter(Boolean);
@@ -1599,7 +1601,26 @@ const store = {
 const rid = n => Array.from({length: n}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[rnd(23)]).join('');
 const me = store.get('id') || rid(14); store.set('id', me);
 let S = null, code = '', links = [], ready = false, joinTimer = 0, notice = '', busy = 0, handled = new Set(), wasIn = false;
-const topic = t => 'drikkelek-no-v1/' + code + '/' + t;
+// Romkoden sendes aldri. Av den lages et anonymt romnavn og en nøkkel, og alt innhold krypteres med nøkkelen (AES-GCM).
+let rom = null, inngang = 0, ut = Promise.resolve();
+const topic = t => 'drikkelek-no-v2/' + rom.navn + '/' + t;
+const kjente = new Map();
+async function lagNoekkel(room) {
+  if (kjente.has(room)) return kjente.get(room);
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(room), 'PBKDF2', false, ['deriveBits']);
+  const x = new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('drikkelek-no-v2'), iterations: 200000}, k, 384));
+  const r = {navn: [...x.slice(0, 16)].map(b => b.toString(16).padStart(2, '0')).join(''), key: await crypto.subtle.importKey('raw', x.slice(16), 'AES-GCM', false, ['encrypt', 'decrypt'])};
+  kjente.set(room, r); return r;
+}
+async function laas(r, tekst) {
+  const iv = crypto.getRandomValues(new Uint8Array(12)), d = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, r.key, new TextEncoder().encode(tekst)));
+  let s = ''; for (const b of iv) s += String.fromCharCode(b); for (const b of d) s += String.fromCharCode(b);
+  return btoa(s);
+}
+async function laasOpp(r, raw) {
+  const d = Uint8Array.from(atob(raw), c => c.charCodeAt(0));
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: d.slice(0, 12)}, r.key, d.slice(12)));
+}
 // Pålogget = en tjener sier det, og vi har hørt livstegn nylig. Tjenerne kan være trege med å melde fra om en brutt forbindelse.
 let puls = Date.now();
 const online = id => {
@@ -1613,8 +1634,9 @@ const isLead = () => ready && !!S && leader() === me;
 const linked = () => links.some(l => l.c.connected);
 
 function send(t, body, retain) {
-  const m = typeof body === 'string' ? body : JSON.stringify(body);
-  for (const l of links) if (l.c.connected) l.c.publish(topic(t), m, {retain: !!retain, qos: 1, properties: retain ? KEEP : {}}, () => {});
+  if (!rom) return;
+  const r = rom, L = links, navnet = topic(t), m = JSON.stringify(body);
+  ut = ut.then(() => laas(r, m)).then(x => { for (const l of L) if (l.c.connected) l.c.publish(navnet, x, {retain: !!retain, qos: 1, properties: retain ? KEEP : {}}, () => {}); }).catch(e => console.error(e));
 }
 const share = () => send('state', S, true);
 function looksOk(s) {
@@ -1635,7 +1657,7 @@ function act(a) {
   busy = Date.now() + 2500; send('act', a); draw();
   setTimeout(() => { if (busy && Date.now() >= busy) { busy = 0; draw(); } }, 2600);
 }
-function receive(l, t, raw) {
+async function receive(l, t, raw) {
   const kind = t.split('/')[2];
   if (kind === 'on') {
     const id = t.split('/')[3];
@@ -1643,7 +1665,8 @@ function receive(l, t, raw) {
     const paa = raw === '1'; if (paa) l.hort[id] = Date.now(); if (l.on[id] === paa) return;
     l.on[id] = paa; if (S) draw(); return;
   }
-  let d; try { d = JSON.parse(raw); } catch { return; }
+  let d; try { d = JSON.parse(await laasOpp(rom, raw)); } catch { return; }
+  if (!links.includes(l)) return;                                   // rommet er forlatt i mellomtiden
   if (kind === 'state' && looksOk(d)) {
     if (!S || d.seq > S.seq || (d.seq === S.seq && d.by < S.by)) { S = d; busy = 0; changed(); }
   } else if (kind === 'act' && d && isLead() && !handled.has(d.id)) { handled.add(d.id); if (d.t !== 'tick') commit(d); }
@@ -1668,9 +1691,12 @@ function open(l) {
   c.on('message', (t, m) => { if (live()) receive(l, t, m.toString()); });
 }
 function connect(room) {
-  code = room; store.set('room', room);
-  links = BROKERS.map(url => ({url, on: {}, hort: {}}));
-  links.forEach(open);
+  code = room; store.set('room', room); links = []; rom = null;
+  const nr = ++inngang;
+  lagNoekkel(room).then(r => {
+    if (nr !== inngang) return;
+    rom = r; links = BROKERS.map(url => ({url, on: {}, hort: {}})); links.forEach(open);
+  }).catch(e => { console.error(e); if (nr === inngang) { disconnect(); visning = 'forside'; notice = 'Nettleseren er for gammel til å spille. Prøv en nyere nettleser.'; home(); } });
 }
 // Vakt: en forbindelse som er nede eller henger, bygges opp på nytt
 setInterval(() => { for (const l of links) if (!l.c.connected && Date.now() - l.at > (l.down ? 2000 : 9000)) open(l); }, 1000);
@@ -1678,11 +1704,14 @@ const livstegn = () => { for (const l of links) if (l.c.connected) l.c.publish(t
 setInterval(livstegn, 4000);
 setInterval(() => { if (S && code) draw(); }, 1000);
 function disconnect() {
-  for (const l of links) { if (l.c.connected) l.c.publish(topic('on/' + me), '0', {retain: true, qos: 1, properties: KEEP}); l.c.end(); }
+  // Sist ut sletter det som er lagret om rommet. Køen tømmes før forbindelsen lukkes.
+  const L = links, tomt = !!S && !S.players.some(p => p.id !== me), her = rom && topic('on/' + me), lagret = rom && topic('state');
+  inngang++;
+  ut = ut.then(() => { for (const l of L) { if (l.c.connected) { if (tomt) l.c.publish(lagret, '', {retain: true, qos: 1}); l.c.publish(her, tomt ? '' : '0', {retain: true, qos: 1, properties: tomt ? {} : KEEP}); } l.c.end(); } });
   links = []; ready = false; S = null; minTur = ''; document.body.classList.remove('mintur'); code = ''; wasIn = false; clearInterval(joinTimer); store.set('room', '');
 }
 function enter(room, name, create) {
-  if (typeof mqtt === 'undefined') { notice = 'Fikk ikke lastet spillet. Sjekk nettet og last siden på nytt.'; return home(); }
+  if (typeof mqtt === 'undefined' || !globalThis.crypto?.subtle) { notice = 'Fikk ikke lastet spillet. Sjekk nettet og last siden på nytt.'; return home(); }
   store.set('name', name); notice = filter = ''; seen = 0; wasIn = false; sist = {};
   if (create) { S = newRoom(me, name); S.valgt = valgtLek; }
   connect(room); draw();
@@ -1726,7 +1755,7 @@ function turen() {
 
 // ---------- Skjerm ----------
 const $ = q => document.querySelector(q), app = $('#app');
-const maker = () => `<footer><nav><a href="om.html" target="_blank">Om</a><a href="om.html#ansvar" target="_blank">Spill ansvarlig</a><a href="om.html#personvern" target="_blank">Personvern</a><a href="om.html#vilkaar" target="_blank">Vilkår</a></nav><p>For deg som har fylt 18 år. Slurkene kan være hva som helst, også uten alkohol.</p><p>© 2026 <b>Stakvik Media</b>${ORGNR ? `, org.nr. ${ORGNR.replace(/(\d{3})(?=\d)/g, '$1 ')}` : ''}</p></footer>`;
+const maker = () => `<footer><nav><a href="om.html" target="_blank">Om</a><a href="om.html#ansvar" target="_blank">Spill ansvarlig</a><a href="personvern.html" target="_blank">Personvern</a><a href="om.html#vilkaar" target="_blank">Vilkår</a><a href="om.html#kontakt" target="_blank">Hjelp og kontakt</a></nav><p>© 2026 <b>Stakvik Media</b>${ORGNR ? `, org.nr. ${ORGNR.replace(/(\d{3})(?=\d)/g, '$1 ')}` : ''}</p></footer>`;
 let trykket = 0, seen = 0, sist = {}, holdt = false, sett = new Map(), forrigeVinkel = 0;
 const navn = id => esc(naam(S, id));
 const sync = k => { k = S.nr + ':' + k; if (!sett.has(k)) { sett.set(k, Date.now()); return true; } return false; };

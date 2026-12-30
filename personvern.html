@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12323a">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Personvern i Drikkelek</title>
+<meta name="author" content="Stakvik Media">
+<meta name="description" content="Hvilke opplysninger Drikkelek bruker, hvor lenge de lagres, og hvilke rettigheter du har.">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#12323a;color:#f6f1e4;font:500 17px/1.6 Overpass,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 20px 56px}
+h1,h2{font-weight:900;line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(34px,10vw,46px);margin:20px 0 14px}h2{font-size:27px;margin:44px 0 10px;scroll-margin-top:20px}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin-bottom:8px}
+a{color:#ffd972;text-underline-offset:3px}
+.knapp{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border-radius:12px;background:#1d4a55;color:#f6f1e4;font-weight:700;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{min-height:44px;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid #ffd972;outline-offset:2px}
+.dim{color:#a9c0c2;font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h3{font-size:19px;font-weight:900;margin:26px 0 6px}
+button{font:inherit;font-weight:700;min-height:52px;border:0;border-radius:12px;padding:8px 18px;background:#ffd972;color:#2a1d00;cursor:pointer}
+dl{margin:0 0 14px;background:#0b2228;border-radius:14px;padding:4px 18px}dl div{padding:13px 0}dl div+div{border-top:1px solid #2b545d}dt{font-weight:900}dd{margin:0;color:#d3dedd;overflow-wrap:anywhere}
+.topp{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<main>
+<a class="knapp" href="./index.html">Til lekene</a>
+<h1>Personvern</h1>
+<p>Kort fortalt: Du trenger ingen konto. Appen har ingen reklame, ingen sporing og ingen informasjonskapsler. Navnet og svarene dine krypteres før de sendes til de andre i rommet, og slettes av seg selv.</p>
+
+<h2>Hvem har ansvaret</h2>
+<p>Stakvik Media er behandlingsansvarlig.<!--ORGNR--> Spørsmål om personvern sender du til <a href="mailto:contact@stakvikmedia.no">contact@stakvikmedia.no</a>.</p>
+
+<h2>Hva vi bruker, og hvorfor</h2>
+<dl>
+<div><dt>Navnet du skriver</dt><dd>Så de andre i rommet ser hvem du er. Du kan bruke et kallenavn.</dd></div>
+<div><dt>Svar, trekk og stilling</dt><dd>For å føre leken og vise det samme på alle mobilene. Det gjelder også regler og spørsmål dere skriver selv.</dd></div>
+<div><dt>En tilfeldig spiller-ID</dt><dd>Så du får plassen din tilbake hvis siden lukkes. Den er ikke knyttet til hvem du er.</dd></div>
+<div><dt>IP-adresse</dt><dd>Går automatisk til tjenestene som leverer siden og meldingene. Vi ser den ikke og lagrer den ikke.</dd></div>
+<div><dt>E-post, hvis du skriver til oss</dt><dd>For å svare deg.</dd></div>
+</dl>
+<p>Grunnlaget er at opplysningene trengs for å gi deg tjenesten du ber om (personvernforordningen artikkel 6 nr. 1 bokstav b). For IP-adresser og henvendelser er grunnlaget vår berettigede interesse i å levere en side som virker, og i å kunne svare (bokstav f).</p>
+
+<h2>Hvor lenge det lagres</h2>
+<ul>
+<li><b>Rommet:</b> slettes når siste spiller forlater det, og ellers senest 12 timer etter siste aktivitet.</li>
+<li><b>På mobilen din:</b> navnet, spiller-ID-en, den siste romkoden, hvilke slurker du har sett og om lyden er på. Det ligger der til du sletter det.</li>
+<li><b>E-post:</b> slettes når saken er ferdig, med mindre loven krever at vi tar vare på den.</li>
+</ul>
+<p><button id="slett">Slett det som er lagret på denne mobilen</button></p>
+<p id="slettet" role="status" class="dim"></p>
+
+<h2>Hvem som får opplysninger</h2>
+<p>Vi selger ingenting. Disse tjenestene trengs for at appen skal virke:</p>
+<dl>
+<div><dt>De andre i rommet</dt><dd>Ser navnet, svarene og stillingen. Alle som har romkoden, kan bli med.</dd></div>
+<div><dt>EMQX og HiveMQ</dt><dd>Åpne meldingstjenere som frakter de krypterte meldingene mellom mobilene.</dd></div>
+<div><dt>GitHub</dt><dd>Leverer nettsiden. Bruker du den midlertidige lenken vår, går den via raw.githack.com, som kan vise en egen side med reklame først.</dd></div>
+<div><dt>Google Fonts og jsDelivr</dt><dd>Leverer skriften og to programbiblioteker.</dd></div>
+</dl>
+<p>Noen av dem kan behandle IP-adressen din utenfor EØS, blant annet i USA. Hver tjeneste har sin egen personvernerklæring.</p>
+
+<h2>Sikkerhet</h2>
+<p>Innholdet krypteres på mobilen din med en nøkkel som lages av romkoden. Tjenerne ser verken navn, svar eller romkode. Koden er kort så den er lett å dele, og kan i teorien gjettes av noen som virkelig prøver. Del den bare med dem som skal være med, og ikke skriv noe sensitivt i spillet.</p>
+
+<h2>Informasjonskapsler</h2>
+<p>Vi bruker ingen. Det som lagres på mobilen, er bare det leken trenger, og derfor får du ingen samtykkeboks.</p>
+
+<h2>Rettighetene dine</h2>
+<p>Du kan be om innsyn, retting, sletting, begrensning og å få utlevert opplysninger om deg, og du kan protestere mot behandlingen. Skriv til <a href="mailto:contact@stakvikmedia.no">contact@stakvikmedia.no</a>, så svarer vi innen én måned. Vi har ingen oversikt over hvem som har spilt, så i praksis sletter du selv: forlat rommet og trykk på knappen over.</p>
+<p>Er du uenig i hvordan vi behandler opplysninger, kan du klage til <a href="https://www.datatilsynet.no" target="_blank" rel="noopener">Datatilsynet</a>. Ta gjerne kontakt med oss først.</p>
+
+<h2>Aldersgrense</h2>
+<p>Drikkelek er ikke laget for noen under 18 år.</p>
+
+<h2>Endringer</h2>
+<p>Endrer vi hvordan opplysninger brukes, oppdaterer vi denne siden og datoen under.</p>
+<p class="dim">Sist oppdatert 30. desember 2026. © 2026 Stakvik Media.</p>
+<script>
+document.getElementById('slett').onclick = () => {
+  let n = 0;
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('drikkelek.')) { localStorage.removeItem(k); n++; } } catch {}
+  document.getElementById('slettet').textContent = n ? 'Slettet. Er du med i et rom nå, må du bli med på nytt neste gang.' : 'Det var ingenting lagret her.';
+};
+</script>
+</main>
+</body>
+</html>
